@@ -1,11 +1,15 @@
+import { autonomousVehicle } from "./autonomousVehicle";
+import { embeddedMlConveyor } from "./embeddedMlConveyor";
+
 export type ProjectMedia = {
   type: "image" | "video";
   src: string;
   alt?: string;
   caption?: string;
+  poster?: string;
   href?: string;
   fit?: "cover" | "contain";
-  aspect?: "standard" | "wide" | "poster" | "portrait";
+  aspect?: "standard" | "wide" | "poster" | "portrait" | "panorama" | "landscape";
 };
 
 export type ProjectSection = {
@@ -23,9 +27,12 @@ export type Project = {
   description: string;
   coverImage: string;
   coverAlt: string;
+  coverPosition?: string;
   tags: string[];
   accent: string;
   link?: string;
+  linkLabel?: string;
+  resources?: { label: string; href: string }[];
   highlights: string[];
   sections: ProjectSection[];
 };
@@ -33,6 +40,8 @@ export type Project = {
 const sparkLabUrl = "https://spark-lab-nu.vercel.app/";
 
 export const projects: Project[] = [
+  embeddedMlConveyor,
+  autonomousVehicle,
   {
     slug: "pigball-machine",
     title: "Pigball Machine",

@@ -36,13 +36,23 @@ export function ProjectPageTemplate({ project }: ProjectPageTemplateProps) {
                 rel="noreferrer"
                 className="mt-8 inline-flex items-center gap-2 rounded-full bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-white"
               >
-                Visit live project
+                {project.linkLabel ?? "Visit live project"}
                 <ExternalLink className="h-4 w-4" />
               </Link>
             ) : null}
+            {project.resources?.length ? (
+              <nav aria-label="Project resources" className="mt-6 flex flex-wrap gap-3">
+                {project.resources.map(({ label, href }) => (
+                  <Link key={href} href={href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 px-4 py-2 text-sm font-semibold text-cyan-100 hover:bg-white/10">
+                    {label}
+                    <ExternalLink className="h-4 w-4" />
+                  </Link>
+                ))}
+              </nav>
+            ) : null}
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-cyan-300/25 bg-white/10 shadow-lift shadow-cyan-950/30">
-            <Image src={project.coverImage} alt={project.coverAlt} fill priority sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
+            <Image src={project.coverImage} alt={project.coverAlt} fill priority sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" style={{ objectPosition: project.coverPosition }} />
           </div>
         </div>
       </section>

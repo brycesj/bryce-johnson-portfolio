@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="1020" viewBox="0 0 1740 1020" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Team 10 Robocar software architecture</title><desc id="desc">Onboard DonkeyCar follows the GPS route and controls the VESC. Container perception supplies LiDAR and optional camera risk. Separate telemetry and video reach the laptop through SSH.</desc>
+<defs>
+<marker id="flow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#526176"/></marker>
+<marker id="teal" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#0b7a78"/></marker>
+<marker id="violet" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#7c50b4"/></marker>
+<marker id="amber" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#b65716"/></marker>
+</defs>
+<rect x="0" y="0" width="1740" height="1020" rx="0" fill="#f7f9fc"/>
+<text x="46" y="62" font-size="37" font-weight="750" fill="#131f37">Team 10 Robocar software architecture</text>
+<text x="47" y="96" font-size="19" font-weight="500" fill="#4b5a72">GPS route following, obstacle decisions, actuator control, and operator diagnostics</text>
+<rect x="42" y="132" width="492" height="726" rx="18" fill="#eef6fa" stroke="#c4d9e4" stroke-width="1.6"/>
+<text x="64" y="163" font-size="23" font-weight="720" fill="#17213b">Perception in Docker</text>
+<text x="64" y="186" font-size="15" font-weight="530" fill="#526176">Raspberry Pi 5  ·  ROS 2 Jazzy  ·  domain 10</text>
+<rect x="575" y="132" width="725" height="726" rx="18" fill="#eef3fa" stroke="#c4d0e4" stroke-width="1.6"/>
+<text x="597" y="163" font-size="23" font-weight="720" fill="#17213b">Raspberry Pi host</text>
+<text x="597" y="186" font-size="15" font-weight="530" fill="#526176">GPS, snapshot relay, and DonkeyCar control loop</text>
+<rect x="1333" y="132" width="364" height="726" rx="18" fill="#f1f2f8" stroke="#d3d6e5" stroke-width="1.6"/>
+<text x="1355" y="163" font-size="23" font-weight="720" fill="#17213b">Operator and hardware</text>
+<text x="1355" y="186" font-size="15" font-weight="530" fill="#526176">Handheld controls, VESC, and laptop UI</text>
+<path d="M178 267 L178 293" fill="none" stroke="#0b7a78" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M400 267 L400 293" fill="none" stroke="#7c50b4" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#violet)"/>
+<path d="M178 366 L178 394" fill="none" stroke="#0b7a78" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M400 366 L400 394" fill="none" stroke="#7c50b4" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#violet)"/>
+<path d="M178 474 L178 513 L548 513 L548 390 L615 390" fill="none" stroke="#0b7a78" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M400 474 L400 499 L562 499 L562 419 L615 419" fill="none" stroke="#7c50b4" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#violet)"/>
+<path d="M420 474 L420 567" fill="none" stroke="#7c50b4" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#violet)"/>
+<path d="M401 655 L401 700" fill="none" stroke="#7c50b4" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#violet)"/>
+<path d="M1093 274 L1093 319" fill="none" stroke="#526176" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M1093 396 L1093 425" fill="none" stroke="#526176" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M1093 500 L1093 531" fill="none" stroke="#526176" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M775 438 L775 466" fill="none" stroke="#0b7a78" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M909 252 L923 252 L923 491 L910 491" fill="none" stroke="#b65716" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#amber)"/>
+<path d="M910 511 L931 511 L931 477 L961 477" fill="none" stroke="#b65716" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#amber)"/>
+<path d="M775 544 L775 616" fill="none" stroke="#b65716" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#amber)"/>
+<path d="M994 604 L994 633 L910 633" fill="none" stroke="#526176" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M1270 562 L1363 562" fill="none" stroke="#526176" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M910 655 L1320 655 L1320 596 L1363 596" fill="none" stroke="#b65716" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#amber)"/>
+<path d="M1363 251 L1317 251 L1317 542 L1270 542" fill="none" stroke="#526176" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M775 692 L775 729" fill="none" stroke="#7c50b4" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#violet)"/>
+<path d="M615 764 L508 764 L508 742 L493 742" fill="none" stroke="#7c50b4" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#violet)"/>
+<path d="M1240 500 L1284 500 L1284 731 L1363 731" fill="none" stroke="#7c50b4" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#violet)"/>
+<path d="M401 778 L401 904 L1515 904 L1515 811" fill="none" stroke="#7c50b4" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#violet)"/>
+<rect x="70" y="204" width="212" height="63" rx="12" fill="#ffffff" stroke="#78b9b7" stroke-width="1.6"/>
+<text x="83" y="227" font-size="16" font-weight="730" fill="#065957">LD06 LiDAR</text>
+<text x="83" y="247" font-size="13" font-weight="510" fill="#3a485f">USB serial · CP2102</text>
+<rect x="300" y="204" width="203" height="63" rx="12" fill="#ffffff" stroke="#c2ace4" stroke-width="1.6"/>
+<text x="313" y="227" font-size="16" font-weight="730" fill="#55338a">OAK-D Lite</text>
+<text x="313" y="247" font-size="13" font-weight="510" fill="#3a485f">USB · RGB plus stereo</text>
+<rect x="70" y="293" width="212" height="73" rx="12" fill="#ffffff" stroke="#78b9b7" stroke-width="1.6"/>
+<text x="83" y="316" font-size="16" font-weight="730" fill="#065957">LD06 ROS 2 driver</text>
+<text x="83" y="336" font-size="13" font-weight="510" fill="#3a485f">LaserScan on /scan</text>
+<text x="83" y="353" font-size="13" font-weight="510" fill="#3a485f">About 10 scans/s</text>
+<rect x="300" y="293" width="203" height="73" rx="12" fill="#ffffff" stroke="#c2ace4" stroke-width="1.6"/>
+<text x="313" y="316" font-size="16" font-weight="730" fill="#55338a">DepthAI + YOLO26</text>
+<text x="313" y="336" font-size="13" font-weight="510" fill="#3a485f">640 × 640 person boxes</text>
+<text x="313" y="353" font-size="13" font-weight="510" fill="#3a485f">Aligned stereo depth</text>
+<rect x="70" y="394" width="212" height="80" rx="12" fill="#ffffff" stroke="#78b9b7" stroke-width="1.6"/>
+<text x="83" y="417" font-size="16" font-weight="730" fill="#065957">LiDAR corridor</text>
+<text x="83" y="437" font-size="13" font-weight="510" fill="#3a485f">Beam validity and coverage</text>
+<text x="83" y="454" font-size="13" font-weight="510" fill="#3a485f">Clearance and stop factor</text>
+<rect x="300" y="394" width="203" height="80" rx="12" fill="#ffffff" stroke="#c2ace4" stroke-width="1.6"/>
+<text x="313" y="417" font-size="16" font-weight="730" fill="#55338a">Camera tracker</text>
+<text x="313" y="437" font-size="13" font-weight="510" fill="#3a485f">Relative velocity and TTC</text>
+<text x="313" y="454" font-size="13" font-weight="510" fill="#3a485f">Predicted stop/slow factor</text>
+<rect x="300" y="567" width="203" height="88" rx="12" fill="#ffffff" stroke="#c2ace4" stroke-width="1.6"/>
+<text x="313" y="590" font-size="16" font-weight="730" fill="#55338a">Annotated video</text>
+<text x="313" y="610" font-size="13" font-weight="510" fill="#3a485f">ROS 2 image topic</text>
+<text x="313" y="627" font-size="13" font-weight="510" fill="#3a485f">Depth × 0.882 display</text>
+<text x="313" y="644" font-size="13" font-weight="510" fill="#3a485f">Person motion and entry</text>
+<rect x="300" y="700" width="193" height="78" rx="12" fill="#ffffff" stroke="#c2ace4" stroke-width="1.6"/>
+<text x="313" y="723" font-size="16" font-weight="730" fill="#55338a">Browser viewer</text>
+<text x="313" y="743" font-size="13" font-weight="510" fill="#3a485f">Pi loopback port 8767</text>
+<text x="313" y="760" font-size="13" font-weight="510" fill="#3a485f">Video and drive status</text>
+<rect x="615" y="211" width="294" height="78" rx="12" fill="#fff8ed" stroke="#dbac76" stroke-width="1.6"/>
+<text x="628" y="234" font-size="16" font-weight="730" fill="#713709">Operator stop and re-arm</text>
+<text x="628" y="254" font-size="13" font-weight="510" fill="#3a485f">Shared control files · F710 controls</text>
+<text x="628" y="271" font-size="13" font-weight="510" fill="#3a485f">Manual stop and watchdog stay latched</text>
+<rect x="961" y="204" width="309" height="70" rx="12" fill="#ffffff" stroke="#aab8ca" stroke-width="1.6"/>
+<text x="974" y="227" font-size="16" font-weight="730" fill="#18253b">GNSS + Polaris NTRIP</text>
+<text x="974" y="247" font-size="13" font-weight="510" fill="#3a485f">GPS receiver over USB serial</text>
+<text x="974" y="264" font-size="13" font-weight="510" fill="#3a485f">NMEA TCP on localhost:5000</text>
+<rect x="961" y="319" width="309" height="77" rx="12" fill="#ffffff" stroke="#aab8ca" stroke-width="1.6"/>
+<text x="974" y="342" font-size="16" font-weight="730" fill="#18253b">GPS fix and route origin</text>
+<text x="974" y="362" font-size="13" font-weight="510" fill="#3a485f">Checksummed NMEA → local XY</text>
+<text x="974" y="379" font-size="13" font-weight="510" fill="#3a485f">Freshness, extrapolation, B resets origin</text>
+<rect x="961" y="425" width="309" height="75" rx="12" fill="#ffffff" stroke="#aab8ca" stroke-width="1.6"/>
+<text x="974" y="448" font-size="16" font-weight="730" fill="#18253b">Saved L route + CTE/PID</text>
+<text x="974" y="468" font-size="13" font-weight="510" fill="#3a485f">Nearest waypoint and signed path error</text>
+<text x="974" y="485" font-size="13" font-weight="510" fill="#3a485f">One-way endpoint latch</text>
+<rect x="615" y="349" width="295" height="89" rx="12" fill="#ffffff" stroke="#78b9b7" stroke-width="1.6"/>
+<text x="628" y="372" font-size="16" font-weight="730" fill="#065957">Pi host JSON snapshots</text>
+<text x="628" y="392" font-size="13" font-weight="510" fill="#3a485f">LiDAR uses Docker stdout → host relay</text>
+<text x="628" y="409" font-size="13" font-weight="510" fill="#3a485f">Camera bridge required in camera/fused</text>
+<text x="628" y="426" font-size="13" font-weight="510" fill="#3a485f">Sequence, capture time, digest, health</text>
+<rect x="615" y="466" width="295" height="78" rx="12" fill="#fff8ed" stroke="#dbac76" stroke-width="1.6"/>
+<text x="628" y="489" font-size="16" font-weight="730" fill="#713709">Obstacle safety controller</text>
+<text x="628" y="509" font-size="13" font-weight="510" fill="#3a485f">Select required sensors by mode</text>
+<text x="628" y="526" font-size="13" font-weight="510" fill="#3a485f">Motion permit · minimum factor</text>
+<rect x="961" y="531" width="309" height="73" rx="12" fill="#ffffff" stroke="#aab8ca" stroke-width="1.6"/>
+<text x="974" y="554" font-size="16" font-weight="730" fill="#18253b">DriveMode</text>
+<text x="974" y="574" font-size="13" font-weight="510" fill="#3a485f">Manual, steering assist, or full auto</text>
+<text x="974" y="591" font-size="13" font-weight="510" fill="#3a485f">Requested steering and throttle</text>
+<rect x="615" y="616" width="295" height="76" rx="12" fill="#fff8ed" stroke="#dbac76" stroke-width="1.6"/>
+<text x="628" y="639" font-size="16" font-weight="730" fill="#713709">Throttle gate and ramp</text>
+<text x="628" y="659" font-size="13" font-weight="510" fill="#3a485f">Zero on stop/fault · bounded resume</text>
+<text x="628" y="676" font-size="13" font-weight="510" fill="#3a485f">Final throttle sent to DonkeyCar VESC</text>
+<rect x="615" y="729" width="295" height="70" rx="12" fill="#ffffff" stroke="#c2ace4" stroke-width="1.6"/>
+<text x="628" y="752" font-size="16" font-weight="730" fill="#55338a">Drive status export</text>
+<text x="628" y="772" font-size="13" font-weight="510" fill="#3a485f">Waypoint, state, reason, clearance</text>
+<text x="628" y="789" font-size="13" font-weight="510" fill="#3a485f">Requested and final throttle</text>
+<rect x="1363" y="209" width="305" height="75" rx="12" fill="#ffffff" stroke="#aab8ca" stroke-width="1.6"/>
+<text x="1376" y="232" font-size="16" font-weight="730" fill="#18253b">Logitech F710</text>
+<text x="1376" y="252" font-size="13" font-weight="510" fill="#3a485f">B sets GPS origin · Start selects mode</text>
+<text x="1376" y="269" font-size="13" font-weight="510" fill="#3a485f">Right-stick click requests re-arm</text>
+<rect x="1363" y="535" width="305" height="87" rx="12" fill="#fff8ed" stroke="#dbac76" stroke-width="1.6"/>
+<text x="1376" y="558" font-size="16" font-weight="730" fill="#713709">VESC + steering servo</text>
+<text x="1376" y="578" font-size="13" font-weight="510" fill="#3a485f">Single actuator interface</text>
+<text x="1376" y="595" font-size="13" font-weight="510" fill="#3a485f">Bounded steering and final throttle</text>
+<text x="1376" y="612" font-size="13" font-weight="510" fill="#3a485f">Motor output remains on the Pi host</text>
+<rect x="1363" y="687" width="305" height="71" rx="12" fill="#ffffff" stroke="#c2ace4" stroke-width="1.6"/>
+<text x="1376" y="710" font-size="16" font-weight="730" fill="#55338a">Front LEDs · optional</text>
+<text x="1376" y="730" font-size="13" font-weight="510" fill="#3a485f">Proximity flash and endpoint off</text>
+<text x="1376" y="747" font-size="13" font-weight="510" fill="#3a485f">GPIO outputs disabled in this deployment</text>
+<rect x="1363" y="768" width="305" height="43" rx="12" fill="#ffffff" stroke="#c2ace4" stroke-width="1.6"/>
+<text x="1376" y="791" font-size="16" font-weight="730" fill="#55338a">Laptop browser · SSH tunnel</text>
+<text x="597" y="888" font-size="15" font-weight="650" fill="#55338a">SSH forwarding over Tailscale or a shared local network</text>
+<path d="M48 959 L88 959" fill="none" stroke="#526176" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="100" y="964" font-size="15" font-weight="500" fill="#40516a">GPS, operator, or actuator command</text>
+<path d="M450 959 L490 959" fill="none" stroke="#0b7a78" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#teal)"/>
+<text x="502" y="964" font-size="15" font-weight="500" fill="#40516a">LiDAR safety data</text>
+<path d="M729 959 L769 959" fill="none" stroke="#b65716" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="781" y="964" font-size="15" font-weight="500" fill="#40516a">Safety decision or gated throttle</text>
+<path d="M1090 959 L1130 959" fill="none" stroke="#7c50b4" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#violet)"/>
+<text x="1142" y="964" font-size="15" font-weight="500" fill="#40516a">Optional sensor bridge, display, or indicator</text>
+<text x="48" y="992" font-size="15" font-weight="500" fill="#526176">Camera-only and fused modes require a fresh camera safety bridge. The browser remains separate from the actuator interface.</text>
+</svg>

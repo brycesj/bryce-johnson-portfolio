@@ -128,7 +128,7 @@ export function BryceOS({ projects }: { projects: Project[] }) {
       const projectIndex = Math.max(0, projects.findIndex((item) => item.slug === project.slug));
       return [...current, {
         id,
-        title: `${project.title} — Project File`,
+        title: project.slug === "embedded-ml-conveyor-belt" ? `${project.title}: Project File` : `${project.title} — Project File`,
         geometry: clampGeometry(projectWindowGeometry(projectIndex)),
         zIndex: nextZ
       }];
@@ -605,7 +605,7 @@ function ProjectWindow({ project }: { project: Project }) {
     <article className="project-window">
       <header className="project-window__hero">
         <div className="project-window__cover">
-          <Image src={project.coverImage} alt={project.coverAlt} fill sizes="(max-width: 720px) 100vw, 420px" priority />
+          <Image src={project.coverImage} alt={project.coverAlt} fill sizes="(max-width: 720px) 100vw, 420px" style={{ objectPosition: project.coverPosition }} priority />
         </div>
         <div className="project-window__intro">
           <p className="eyebrow">Engineering Project File</p>
@@ -616,7 +616,14 @@ function ProjectWindow({ project }: { project: Project }) {
             {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
           </div>
           {project.link ? (
-            <a className="mac-button is-default" href={project.link} target="_blank" rel="noreferrer">Visit live project</a>
+            <a className="mac-button is-default" href={project.link} target="_blank" rel="noreferrer">{project.linkLabel ?? "Visit live project"}</a>
+          ) : null}
+          {project.resources?.length ? (
+            <nav className="project-window__resources" aria-label="Project resources">
+              {project.resources.map(({ label, href }) => (
+                <a className="mac-button" href={href} key={href} target="_blank" rel="noreferrer">{label}</a>
+              ))}
+            </nav>
           ) : null}
         </div>
       </header>
@@ -636,7 +643,7 @@ function ProjectWindow({ project }: { project: Project }) {
             </div>
             {section.body ? <div className="project-section__body">{section.body}</div> : null}
             {section.media?.length ? (
-              <div className={`project-media-grid ${section.media.length === 1 ? "is-single" : ""}`}>
+              <div className={`project-media-grid ${section.media.length === 1 ? "is-single" : ""} ${section.media.length === 3 ? "is-triple" : ""}`}>
                 {section.media.map((media, mediaIndex) => (
                   <ProjectMediaView media={media} key={`${media.src}-${mediaIndex}`} />
                 ))}
@@ -658,15 +665,20 @@ function ProjectMediaView({ media }: { media: ProjectMedia }) {
       <div className="project-media__frame">
         {media.type === "video" ? (
           driveEmbed ? (
-            <iframe src={driveEmbed} title={media.caption ?? "Project video"} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+            <iframe src={driveEmbed} title={media.caption ?? "Project video"} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
           ) : (
-            <video controls preload="metadata"><source src={media.src} />Your browser does not support the video tag.</video>
+            <video controls playsInline preload="metadata" poster={media.poster} aria-label={media.caption ?? "Project video"}><source src={media.src} />Your browser does not support the video tag.</video>
           )
         ) : (
-          <Image src={media.src} alt={media.alt ?? media.caption ?? "Project media"} fill sizes="(max-width: 720px) 100vw, 430px" />
+          <Image src={media.src} alt={media.alt ?? media.caption ?? "Project media"} fill sizes={media.aspect === "panorama" || media.aspect === "landscape" ? "100vw" : "(max-width: 720px) 100vw, 430px"} />
         )}
       </div>
-      {media.caption ? <figcaption>{media.caption}</figcaption> : null}
+      {media.caption || (driveEmbed && media.type === "video") ? (
+        <figcaption>
+          {media.caption}
+          {driveEmbed && media.type === "video" ? <>{" "}<a href={media.src} target="_blank" rel="noreferrer">Open in Google Drive</a></> : null}
+        </figcaption>
+      ) : null}
     </figure>
   );
 }

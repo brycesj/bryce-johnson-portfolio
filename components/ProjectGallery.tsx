@@ -37,7 +37,7 @@ export function ProjectGallery({ media, columns = "auto", variant = "default" }:
         if (item.type === "video") {
           return (
             <div className={variant === "showcase" ? "mx-auto w-full max-w-5xl" : "md:col-span-2 lg:col-span-full"} key={`${item.src}-${item.caption}`}>
-              <VideoEmbed src={item.src} caption={item.caption} />
+              <VideoEmbed src={item.src} caption={item.caption} poster={item.poster} />
             </div>
           );
         }
@@ -49,7 +49,11 @@ export function ProjectGallery({ media, columns = "auto", variant = "default" }:
             ? "aspect-[4/5]"
             : item.aspect === "poster"
               ? "aspect-[3/4]"
-            : item.aspect === "wide" || item.fit === "contain"
+            : item.aspect === "panorama"
+                ? "aspect-[56/17]"
+                : item.aspect === "landscape"
+                  ? "aspect-[3/2]"
+                  : item.aspect === "wide" || item.fit === "contain"
               ? "aspect-[16/10]"
               : "aspect-[4/3]";
         const figureClass =
@@ -67,7 +71,7 @@ export function ProjectGallery({ media, columns = "auto", variant = "default" }:
                 alt={item.alt ?? item.caption ?? "Project media"}
                 fill
                 loading="eager"
-                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                sizes={item.aspect === "panorama" || item.aspect === "landscape" ? "(min-width: 1280px) 1150px, 100vw" : "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"}
                 className={`${imageFit} transition duration-500 group-hover:scale-[1.03]`}
               />
             </div>

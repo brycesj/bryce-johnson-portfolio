@@ -779,6 +779,9 @@ video {
 .project-window__intro > p:not(.eyebrow) { font-size: 14px; line-height: 1.55; }
 .project-window__subtitle { margin: 10px 0 15px; font-weight: 700; }
 .project-window__intro .mac-button { margin-top: 18px; }
+.project-window__resources { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.project-window__resources .mac-button { margin: 0; }
+.project-media figcaption a { text-decoration: underline; text-underline-offset: 2px; }
 
 .project-window__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
 .project-window__tags span { border: 1px solid var(--mac-black); background: #ddd8cb; padding: 3px 7px; font: 10px Monaco, monospace; }
@@ -804,9 +807,12 @@ video {
 
 .project-media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 16px; }
 .project-media-grid.is-single { grid-template-columns: minmax(0, 1fr); }
+.project-media-grid.is-triple { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .project-media { min-width: 0; margin: 0; border: 2px solid var(--mac-black); background: #d1ccc0; }
 .project-media__frame { position: relative; aspect-ratio: 4 / 3; background: #292929; overflow: hidden; }
 .project-media--wide .project-media__frame { aspect-ratio: 16 / 9; }
+.project-media--panorama .project-media__frame { aspect-ratio: 56 / 17; }
+.project-media--landscape .project-media__frame { aspect-ratio: 3 / 2; }
 .project-media--poster .project-media__frame { aspect-ratio: 3 / 4; }
 .project-media--portrait .project-media__frame { aspect-ratio: 4 / 5; }
 .project-media img { object-fit: cover; image-rendering: auto; }
@@ -1171,7 +1177,7 @@ video {
   .project-window__highlights > div { border-right: 0; border-bottom: 1px solid var(--mac-black); }
   .project-window__highlights > div:last-child { border-bottom: 0; }
   .project-window__sections { padding: 10px; }
-  .project-media-grid { grid-template-columns: 1fr; padding: 10px; }
+  .project-media-grid, .project-media-grid.is-triple { grid-template-columns: 1fr; padding: 10px; }
   .about-slide { grid-template-columns: 1fr; grid-template-rows: minmax(250px, 48vh) auto; }
   .about-slide__media { border-right: 0; border-bottom: 2px solid var(--mac-black); }
   .about-slide__copy { border-left: 0; padding: 22px 18px 28px; }
